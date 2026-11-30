@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e04ec3dafdac6e45a79ede289549989, type: 3}
+  m_Name: TankData
+  m_EditorClassIdentifier: Assembly-CSharp::TankData
+  moveSpeed: 40
+  turnSpeed: 120
+  smoothTime: 0.5
+  maxDistance: 300
+  turretRotateSpeed: 10
+  recenterDelayTime: 2
+  cannonRotateSpeed: 1000
+  upwardsLimitAngle: -20
+  downwardsLimitAngle: 10
+  cannonForce: 10000
+  cannonDamage: 20
+  reloadTime: 1
+  explosionPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
+  cannonPrefab: {fileID: 7235383046288641606, guid: 31dbe170a2add1244a7d87c63cdedd23, type: 3}

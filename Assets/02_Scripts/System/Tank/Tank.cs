@@ -1,0 +1,82 @@
+/*
+ * - TankMovement
+ * - TankTurret
+ * - TankWeapon
+ * - TankHealth
+ */
+
+using System;
+using Photon.Pun;
+using Unity.Cinemachine;
+using UnityEngine;
+
+namespace TankAttack
+{
+    public class Tank : MonoBehaviourPun
+    {
+        [SerializeField] private TankData _tankData;
+    
+        // 컴포넌트 선언
+        private InputManager _inputManager;
+        private TankMovement _movement;
+        private TankTurret _turret;
+        private TankWeapon _weapon;
+        private TankHealth _health;
+    
+        // 프로퍼티 선언
+        public TankData TankData => _tankData;
+        public InputManager Input => _inputManager;
+        public bool IsMine => photonView.IsMine;
+
+        private void Awake()
+        {
+            if (IsMine) InitLocalPlayer();
+            InitComponents();
+            InitTankIdentity();
+        }
+
+        private void OnDestroy()
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        private void InitLocalPlayer()
+        {
+            // 자신의 탱크만 컨트롤하기 위해 InputManager 초기화
+            _inputManager = InputManager.Instance;
+            // 시네머신 카메라 설정
+            FindAnyObjectByType<CinemachineCamera>().Follow = transform;
+
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;              
+            
+            // 엔진음 시작
+            AudioManager.Instance.StartEngineSound();
+        }
+
+        private void InitTankIdentity()
+        {
+            // 탱크 이름 설정
+            this.gameObject.name =
+                $"Tank {photonView.Owner.NickName} [{photonView.Owner.ActorNumber}] IsMine: {IsMine}";
+            // 탱크 Layer 설정
+            gameObject.layer = IsMine ? 10 : LayerMask.NameToLayer("ENEMY");
+        }
+        
+        private void InitComponents()
+        {
+            _movement = GetComponent<TankMovement>();
+            _turret = GetComponent<TankTurret>();
+            _weapon = GetComponent<TankWeapon>();
+            _health = GetComponent<TankHealth>();
+
+            // 컴포넌트 초기화
+            // Dependence Injection Method
+            _movement.Init(this);
+            _turret.Init(this, UIManager.Instance);
+            _weapon.Init(this);
+            _health.Init(this);
+        }
+    }
+}

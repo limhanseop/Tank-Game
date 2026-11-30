@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5284f933788374aaf5b93d0315f995, type: 3}
+  m_Name: AudioData
+  m_EditorClassIdentifier: Assembly-CSharp::AudioData
+  audioMixer: {fileID: 24100000, guid: af9d512bae9d31e47b27b5a182d65f09, type: 2}
+  fireSfx: {fileID: 8300000, guid: dfa172505e13040fbb52367ace937737, type: 3}
+  engineSfx: {fileID: 8300000, guid: b60dfe6f9a53c4cdcbeb1c170f19ded5, type: 3}
+  battleBgm: {fileID: 8300000, guid: c511c1456ee3e4e828c5140e98744b81, type: 3}
+  fireSfxMG: Master/SFX/Fire
+  engineSfxMG: Master/SFX/Engine
+  battleBgmMG: Master/BGM
