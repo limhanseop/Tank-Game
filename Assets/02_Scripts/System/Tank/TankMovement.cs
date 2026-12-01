@@ -66,6 +66,7 @@ namespace TankAttack
                 if ((_networkPosition - transform.position).sqrMagnitude > 3.0f*3.0f)
                 {
                     transform.position = _networkPosition;
+                    transform.rotation = _networkRotation;
                 }
                 else
                 {

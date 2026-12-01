@@ -26,3 +26,5 @@ MonoBehaviour:
   reloadTime: 1
   explosionPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
   cannonPrefab: {fileID: 7235383046288641606, guid: 31dbe170a2add1244a7d87c63cdedd23, type: 3}
+  maxHp: 100
+  respawnTime: 3

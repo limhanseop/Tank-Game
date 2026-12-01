@@ -244,6 +244,7 @@ GameObject:
   - component: {fileID: 5872386962331031198}
   - component: {fileID: 4178138469600139402}
   - component: {fileID: 1292557549852348971}
+  - component: {fileID: 3895328346756124483}
   m_Layer: 10
   m_Name: Tank
   m_TagString: Untagged
@@ -395,7 +396,6 @@ MonoBehaviour:
   observableSearch: 2
   ObservedComponents:
   - {fileID: 7439807792116873280}
-  - {fileID: 0}
   - {fileID: 6047364898910374426}
   - {fileID: 2796313979984689423}
   sceneViewId: 0
@@ -413,6 +413,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86b5fe45e0f14168a8d4210249e4e570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TankAttack.TankHealth
+--- !u!114 &3895328346756124483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4220398450858796444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60040f749283ecf47b4b19378ea99087, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TankAttack.TankHUD
+  _hudPrefab: {fileID: 3833265735113352686, guid: 7ebab84c757fa7f40987976320922824, type: 3}
+  _offset: {x: 0, y: 10, z: 0}
+  _mainCamera: {fileID: 0}
 --- !u!1 &4390114614211227580
 GameObject:
   m_ObjectHideFlags: 0

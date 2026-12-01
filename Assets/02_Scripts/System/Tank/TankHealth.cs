@@ -9,6 +9,7 @@ namespace TankAttack
         private TankData _tankData;
         private bool _isMine;
         private float _currHp;
+        private Rigidbody _rb;
         
         private List<MeshRenderer> _renderers = new();
 
@@ -19,6 +20,7 @@ namespace TankAttack
             _currHp = _tankData.maxHp;
             
             GetComponentsInChildren<MeshRenderer>(_renderers);
+            _rb  = GetComponent<Rigidbody>();
         }
 
         public void TakeDamage(float damage, int actorNumber)
@@ -48,15 +50,20 @@ namespace TankAttack
         private IEnumerator Respawn()
         {
             yield return new WaitForSeconds(_tankData.respawnTime);
-            // 불규칙적인 위치 계산
-            Vector3 pos = new Vector3(Random.insideUnitCircle.x * 100.0f, 5.0f, Random.insideUnitCircle.y * 100.0f);
-            // 위치 이동
-            transform.position = pos;
             // Hp 초기화
             _currHp = _tankData.maxHp;
 
             if (_isMine)
             {
+                // 불규칙적인 위치 계산
+                Vector2 circle = Random.insideUnitCircle * 100f;
+                Vector3 pos = new Vector3(circle.x, 5.0f, circle.y);
+                // 위치 이동
+                transform.position = pos;
+                
+                _rb.position = new Vector3(circle.x, 5.0f, circle.y);
+                _rb.linearVelocity = _rb.angularVelocity = Vector3.zero;
+                
                 UIManager.Instance.SetLocalPlayerHp(_currHp, _tankData.maxHp);
             }
 

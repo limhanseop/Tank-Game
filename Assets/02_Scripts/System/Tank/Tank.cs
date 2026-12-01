@@ -22,6 +22,7 @@ namespace TankAttack
         private TankTurret _turret;
         private TankWeapon _weapon;
         private TankHealth _health;
+        private TankHUD _hud;
     
         // 프로퍼티 선언
         public TankData TankData => _tankData;
@@ -89,6 +90,7 @@ namespace TankAttack
             _turret = GetComponent<TankTurret>();
             _weapon = GetComponent<TankWeapon>();
             _health = GetComponent<TankHealth>();
+            _hud = GetComponent<TankHUD>();
 
             // 컴포넌트 초기화
             // Dependence Injection Method
@@ -96,6 +98,7 @@ namespace TankAttack
             _turret.Init(this, UIManager.Instance);
             _weapon.Init(this);
             _health.Init(this);
+            _hud.Init(this, photonView.Owner.NickName, _health);
         }
     }
 }
