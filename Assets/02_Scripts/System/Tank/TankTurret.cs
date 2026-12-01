@@ -47,15 +47,6 @@ namespace TankAttack
         #region Turret Rotate
         private void DetectTarget()
         {
-            // 카메라가 Tank 초기화 이후 생성되거나 활성화되는 경우 다시 찾음
-            if (_mainCamera == null)
-            {
-                _mainCamera = Camera.main;
-            }
-
-            // 카메라를 찾지 못한 프레임에는 조준 탐색을 건너뜀
-            if (_mainCamera == null) return;
-
             Vector2 screenPoint = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
             //Ray 생성
             Ray ray = _mainCamera.ScreenPointToRay(screenPoint);
