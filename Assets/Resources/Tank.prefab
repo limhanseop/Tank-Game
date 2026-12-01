@@ -243,7 +243,6 @@ GameObject:
   - component: {fileID: 8199671802970062578}
   - component: {fileID: 5872386962331031198}
   - component: {fileID: 4178138469600139402}
-  - component: {fileID: 1133509859362635933}
   - component: {fileID: 1292557549852348971}
   m_Layer: 10
   m_Name: Tank
@@ -395,28 +394,13 @@ MonoBehaviour:
   OwnershipTransfer: 0
   observableSearch: 2
   ObservedComponents:
-  - {fileID: 1133509859362635933}
+  - {fileID: 7439807792116873280}
+  - {fileID: 0}
   - {fileID: 6047364898910374426}
   - {fileID: 2796313979984689423}
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
---- !u!114 &1133509859362635933
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4220398450858796444}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 627855c7f81362d41938ffe0b1475957, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonTransformView
-  m_SynchronizePosition: 1
-  m_SynchronizeRotation: 1
-  m_SynchronizeScale: 0
-  m_UseLocal: 1
 --- !u!114 &1292557549852348971
 MonoBehaviour:
   m_ObjectHideFlags: 0
