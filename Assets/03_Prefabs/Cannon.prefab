@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3746739034346337843}
   - component: {fileID: 1812833058796406984}
   - component: {fileID: 3437721869375338803}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Cannon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66,7 +66,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7235383046288641606}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 0.01
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
