@@ -43,17 +43,33 @@ namespace TankAttack
 
         private void InitLocalPlayer()
         {
-            // 자신의 탱크만 컨트롤하기 위해 InputManager 초기화
-            _inputManager = InputManager.Instance;
+            // Awake 실행 순서에 따라 Instance가 아직 설정되지 않았을 수 있으므로 씬에서 직접 검색
+            _inputManager = InputManager.Instance != null
+                ? InputManager.Instance
+                : FindAnyObjectByType<InputManager>();
+
+            if (_inputManager == null)
+            {
+                Debug.LogError("InputManager를 씬에서 찾을 수 없습니다. Tank 이동 입력을 연결할 수 없습니다.");
+            }
+
             // 시네머신 카메라 설정
-            FindAnyObjectByType<CinemachineCamera>().Follow = transform;
+            CinemachineCamera cinemachineCamera = FindAnyObjectByType<CinemachineCamera>();
+            if (cinemachineCamera != null)
+            {
+                cinemachineCamera.Follow = transform;
+            }
+            else
+            {
+                Debug.LogError("CinemachineCamera를 씬에서 찾을 수 없습니다.");
+            }
 
             Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;              
-            
+            Cursor.visible = false;
+
             // Local Player NickName 설정
             UIManager.Instance.SetLocalPlayerNickName(photonView.Owner.NickName);
-            
+
             // 엔진음 시작
             AudioManager.Instance.StartEngineSound();
         }
