@@ -25,16 +25,11 @@ namespace TankAttack
 
         private void OnEnable()
         {
-            if (!_isMine) return;
-            if (_inputManager != null)
-            {
-                _inputManager.OnMoveInput += Move;
-            }
+            RegisterInputEvent();
         }
 
         private void OnDisable()
         {
-            if (!_isMine) return;
             if (_inputManager != null)
             {
                 _inputManager.OnMoveInput -= Move;
@@ -94,6 +89,16 @@ namespace TankAttack
             _isMine = tank.IsMine;
 
             InitTankPhysics();
+            RegisterInputEvent();
+        }
+
+        // InputManager 초기화 시점과 관계없이 이동 이벤트를 연결한다.
+        private void RegisterInputEvent()
+        {
+            if (!_isMine || _inputManager == null || !isActiveAndEnabled) return;
+
+            _inputManager.OnMoveInput -= Move;
+            _inputManager.OnMoveInput += Move;
         }
 
         // 물리엔진 초기화 메서드
