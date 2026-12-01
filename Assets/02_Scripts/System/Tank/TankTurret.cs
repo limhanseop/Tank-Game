@@ -15,7 +15,7 @@ namespace TankAttack
         private Camera _mainCamera;
         // 타겟 조준이후 흘러간 누적 시간
         private float recenterPassedTime;
-        
+        // 포탑 회전 각도
         private float _cannonAngle;
         
         public void Init(Tank tank, UIManager uiManager)
@@ -32,21 +32,19 @@ namespace TankAttack
             
             _mainCamera = Camera.main;
             
+            // Scroll Wheel 값 이벤트 연결
             _inputManager.OnScrollInput += ScrollInput;
         }
 
         #region Unity Callbacks
-        
         private void Update()
         {
             DetectTarget();
             RotateCannon();
         }
-        
         #endregion
 
-        #region TurretRotate
-
+        #region Turret Rotate
         private void DetectTarget()
         {
             Vector2 screenPoint = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
@@ -90,8 +88,7 @@ namespace TankAttack
         }
         #endregion
         
-        #region CannonRotate
-        
+        #region Cannon Rotate
         private void ScrollInput(Vector2 scroll)
         {
             _cannonAngle = scroll.y;
@@ -101,15 +98,23 @@ namespace TankAttack
         {
             // _cannonTr.Rotate(Vector3.right * _cannonAngle * _tankData.cannonRotateSpeed * Time.deltaTime);
             // Debug.Log(_cannonTr.localEulerAngles.x);
+            // 360 각도 단위를 -180 ~ 180 변환
             float xAngle = _cannonTr.localEulerAngles.x;
             xAngle = (xAngle > 180) ? xAngle - 360 : xAngle;
-
             xAngle += _cannonAngle;
             
+            // 각도 제한
             xAngle = Mathf.Clamp(xAngle, _tankData.upwardsLimitAngle, _tankData.downwardsLimitAngle);
+            // 회전할 목표각도
             var targetAngle = Quaternion.Euler(xAngle, _cannonTr.localEulerAngles.y, _cannonTr.localEulerAngles.z);
-            _cannonTr.localRotation = Quaternion.Slerp(_cannonTr.localRotation, targetAngle, _tankData.cannonRotateSpeed * Time.deltaTime);
-                    
+            _cannonTr.localRotation = Quaternion.Slerp(_cannonTr.localRotation
+                                                        , targetAngle
+                                                        , _tankData.cannonRotateSpeed * Time.deltaTime);
+            
+            /*
+             * Vector3.Lerp (a, b, t)   t = 0.0f -> a, t = 1.0f -> b, t = 0.5f  -> (a+b)/2
+             * Quaternion.Slerp (a, b, t)
+             */
         }
         #endregion
     }
