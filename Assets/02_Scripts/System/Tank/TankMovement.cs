@@ -1,8 +1,9 @@
+using Photon.Pun;
 using UnityEngine;
 
 namespace TankAttack
 {
-    public class TankMovement : MonoBehaviour
+    public class TankMovement : MonoBehaviour, IPunObservable
     {
         private TankData _tankData;
         private InputManager _inputManager;
@@ -16,6 +17,10 @@ namespace TankAttack
         private Vector2 _smoothMoveInput; // 현재값
         private Vector2 _currentVelocity; // 내부적으로 사용하는 변수
 
+        // 수신 받는 데이터 저장용 변수
+        private Vector3 _networkPosition;
+        private Quaternion _networkRotation;
+        
         #region Unity Methods
 
         private void OnEnable()
@@ -61,6 +66,19 @@ namespace TankAttack
             {
                 SmoothMoveInput();
             }
+            else
+            {
+                if ((_networkPosition - transform.position).sqrMagnitude > 3.0f*3.0f)
+                {
+                    transform.position = _networkPosition;
+                }
+                else
+                {
+                    // 위치 보정 작업
+                    transform.position = Vector3.Lerp(transform.position, _networkPosition, Time.deltaTime * 10.0f);
+                    transform.rotation = Quaternion.Lerp(transform.rotation, _networkRotation, Time.deltaTime * 10.0f);
+                }
+            }
         }
 
         #endregion
@@ -92,7 +110,7 @@ namespace TankAttack
         private void Move(Vector2 moveInput)
         {
             // h = moveInput.x;
-            // v = moveInput.y;
+            // v = moveInput.y
 
             _moveInput = moveInput;
         }
@@ -105,6 +123,21 @@ namespace TankAttack
                 Vector2.SmoothDamp(_smoothMoveInput, _moveInput, ref _currentVelocity, _tankData.smoothTime);
             h = _smoothMoveInput.x;
             v = _smoothMoveInput.y;
+        }
+
+        public void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
+        {
+            // photonView.IsMine == true 인 경우 (내 탱크의 위치와 회전값을 송신)
+            if (stream.IsWriting)
+            {
+                stream.SendNext(transform.position);
+                stream.SendNext(transform.rotation);
+            }
+            else
+            {
+                _networkPosition = (Vector3)stream.ReceiveNext();
+                _networkRotation = (Quaternion)stream.ReceiveNext();
+            }
         }
 
         #endregion
