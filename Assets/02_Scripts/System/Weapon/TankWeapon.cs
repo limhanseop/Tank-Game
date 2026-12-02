@@ -21,12 +21,15 @@ namespace TankAttack
         private float _lastFireTime;
 
         private CinemachineImpulseSource _impulseSource;
+        private Rigidbody _rb;
 
         public void Init(Tank tank)
         {
             _tankData = tank.TankData;
             _inputManager = tank.Input;
             _isMine = tank.IsMine;
+            _impulseSource = GetComponent<CinemachineImpulseSource>();
+            _rb = GetComponent<Rigidbody>();
         }
 
         private void OnEnable()
@@ -51,7 +54,7 @@ namespace TankAttack
                 AudioManager.Instance.PlayFireSfx();
                 
                 _impulseSource.GenerateImpulse(Random.Range(0.8f, 1.2f));
-                
+                _rb.AddForceAtPosition(Vector3.up * 8000f, transform.position + (transform.forward * 7.0f), ForceMode.Impulse);
             };
 
             // Fire(); // 로컬 메서드를 호출
