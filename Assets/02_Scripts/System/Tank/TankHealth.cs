@@ -1,6 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace TankAttack
 {
@@ -12,6 +15,10 @@ namespace TankAttack
         private Rigidbody _rb;
         
         private List<MeshRenderer> _renderers = new();
+        
+        public event Action<float> OnTakeDamage;
+        public event Action OnDie;
+        public event Action OnRespawn;
 
         public void Init(Tank tank)
         {
@@ -27,6 +34,8 @@ namespace TankAttack
         {
             Debug.Log($"피격: {damage}");
             _currHp -= damage;
+            
+            OnTakeDamage?.Invoke(_currHp);
 
             if (_isMine)
             {
@@ -41,6 +50,8 @@ namespace TankAttack
 
         private void Die(int actorNumber)
         {
+            OnDie?.Invoke();
+            
             Debug.Log($"사망 : {actorNumber}");
             SetTankVisible(false);
             
@@ -70,6 +81,7 @@ namespace TankAttack
             yield return new WaitForSeconds(2.0f);
             // Tank Visible 
             SetTankVisible(true);
+            OnRespawn?.Invoke();
         }
         
         // 탱크의 랜더러를 활성화/비활성화 메서드

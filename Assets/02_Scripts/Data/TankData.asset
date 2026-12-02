@@ -16,7 +16,7 @@ MonoBehaviour:
   turnSpeed: 120
   smoothTime: 0.5
   maxDistance: 300
-  turretRotateSpeed: 10
+  turretRotateSpeed: 20
   recenterDelayTime: 2
   cannonRotateSpeed: 1000
   upwardsLimitAngle: -20
