@@ -248,7 +248,7 @@ GameObject:
   - component: {fileID: 5339529225534137201}
   m_Layer: 10
   m_Name: Tank
-  m_TagString: Untagged
+  m_TagString: TANK
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

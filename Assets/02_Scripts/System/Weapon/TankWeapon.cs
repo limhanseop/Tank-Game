@@ -66,7 +66,7 @@ namespace TankAttack
         private void Fire(int actorNumber)
         {
             GameObject cannon = Instantiate(_tankData.cannonPrefab, _firePos.position, _firePos.rotation);
-            cannon.GetComponent<Cannon>().Init(_tankData, actorNumber);
+            cannon.GetComponent<Cannon>().Init(_tankData, actorNumber, _isMine);
             if (_isMine) StartCoroutine(Reload());
         }
 

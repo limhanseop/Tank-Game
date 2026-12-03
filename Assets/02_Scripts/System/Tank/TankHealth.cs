@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Photon.Pun;
 using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -29,7 +30,8 @@ namespace TankAttack
             GetComponentsInChildren<MeshRenderer>(_renderers);
             _rb  = GetComponent<Rigidbody>();
         }
-
+        
+        [PunRPC]
         public void TakeDamage(float damage, int actorNumber)
         {
             Debug.Log($"피격: {damage}");
