@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Photon.Pun;
 using Photon.Realtime;
@@ -8,21 +9,43 @@ using Random = UnityEngine.Random;
 public class PhotonManager : MonoBehaviourPunCallbacks
 {
     [SerializeField] private string _gameVersion = "1.0";
-    [SerializeField] private string _nickName = "Calamitas720";
     [SerializeField] private byte _maxPlayers = 20;
+    [SerializeField] private GameObject _roomPrefab;
+    [SerializeField] private Transform _parentTr;
     
     private const string TankPrefabName = "Tank";
+    
+    private Dictionary<string, GameObject> _roomDict = new Dictionary<string, GameObject>();
 
     private void Awake()
     {
         PhotonNetwork.GameVersion = _gameVersion;
-        PhotonNetwork.NickName = _nickName;
         // 방장이 새로운 씬을 로딩하면 해당 룸에 있는 모든 클라이언트가 자동으로 해당 씬이 로딩
         PhotonNetwork.AutomaticallySyncScene = true;
-
+        
         GameEvents.OnLoginRequest += HandleLoginRequest;
+        GameEvents.OnCreateRoomRequest += HandheCreateRoomRequest;
     }
-    
+
+    private void OnDestroy()
+    {
+        GameEvents.OnLoginRequest -= HandleLoginRequest;
+        GameEvents.OnCreateRoomRequest -= HandheCreateRoomRequest;
+    }
+
+    private void HandheCreateRoomRequest(string nickName, string roomName)
+    {
+        PhotonNetwork.NickName = nickName;
+
+        var ro = new RoomOptions()
+        {
+            IsOpen = true,
+            IsVisible = true,
+            MaxPlayers = _maxPlayers
+        };
+        PhotonNetwork.CreateRoom(roomName, ro);
+    }
+
     private void HandleLoginRequest(string nickName)
     {
         PhotonNetwork.NickName = nickName;
@@ -85,6 +108,22 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         // if (PhotonNetwork.IsMasterClient)
         {
             PhotonNetwork.LoadLevel("BattleField");
+        }
+    }
+
+    public override void OnRoomListUpdate(List<RoomInfo> roomList)
+    {
+        foreach (var room in roomList)
+        {
+            //Debug.Log($"Room Name: {room.Name} PlayerCount: {room.PlayerCount}");
+            if (_roomDict.ContainsKey(room.Name) == false)
+            {
+                var _room = Instantiate(_roomPrefab, _parentTr);
+                _room.name = $"ROOM_{room.Name}";
+                _room.GetComponent<RoomData>().RoomInfo = room;
+                
+                _roomDict[room.Name] = _room;
+            }
         }
     }
 

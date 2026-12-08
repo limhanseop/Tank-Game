@@ -17,6 +17,7 @@ namespace TankAttack
 
         [Header("Health UI")] 
         public TextMeshProUGUI nickNameText;
+        public TextMeshProUGUI roomNameText;
         public Image hpBar;
 
         private void Awake()
