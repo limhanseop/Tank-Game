@@ -111,21 +111,42 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         }
     }
 
+    
     public override void OnRoomListUpdate(List<RoomInfo> roomList)
     {
         foreach (var room in roomList)
         {
-            //Debug.Log($"Room Name: {room.Name} PlayerCount: {room.PlayerCount}");
+            // 사라진 룸 제거
+            if (room.RemovedFromList)
+            {
+                if (_roomDict.TryGetValue(room.Name, out var tempRoom))
+                {
+                    Destroy(tempRoom);
+                    _roomDict.Remove(room.Name);
+                }
+                continue;
+            }
+
+            // 새로 생성된 룸일 경우
             if (_roomDict.ContainsKey(room.Name) == false)
             {
                 var _room = Instantiate(_roomPrefab, _parentTr);
                 _room.name = $"ROOM_{room.Name}";
                 _room.GetComponent<RoomData>().RoomInfo = room;
-                
+
                 _roomDict[room.Name] = _room;
+            }
+            else
+            {
+                // 기존 룸 정보 갱신
+                if (_roomDict.TryGetValue(room.Name, out var tempRoom))
+                {
+                    tempRoom.GetComponent<RoomData>().RoomInfo = room;
+                }
             }
         }
     }
+
 
     #endregion
 }
