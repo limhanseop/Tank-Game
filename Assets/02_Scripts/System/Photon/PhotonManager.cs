@@ -25,12 +25,37 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         
         GameEvents.OnLoginRequest += HandleLoginRequest;
         GameEvents.OnCreateRoomRequest += HandheCreateRoomRequest;
+        GameEvents.OnJoinRoomRequest += HandleJoinRoomRequest;
     }
 
     private void OnDestroy()
     {
         GameEvents.OnLoginRequest -= HandleLoginRequest;
         GameEvents.OnCreateRoomRequest -= HandheCreateRoomRequest;
+        GameEvents.OnJoinRoomRequest -= HandleJoinRoomRequest;
+    }
+
+    private void HandleJoinRoomRequest(string roomName)
+    {
+        if (string.IsNullOrWhiteSpace(roomName))
+        {
+            Debug.LogWarning("입장할 방 이름이 비어 있습니다.");
+            return;
+        }
+
+        if (!PhotonNetwork.IsConnectedAndReady)
+        {
+            Debug.LogWarning("Photon 서버 연결이 준비되지 않았습니다.");
+            return;
+        }
+
+        if (TankAttack.Lobby.UIManager.Instance != null)
+        {
+            PhotonNetwork.NickName = TankAttack.Lobby.UIManager.Instance.GetValidNickName();
+        }
+
+        Debug.Log($"방 입장 요청: {roomName}");
+        PhotonNetwork.JoinRoom(roomName);
     }
 
     private void HandheCreateRoomRequest(string nickName, string roomName)
@@ -88,6 +113,11 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         };
 
         PhotonNetwork.CreateRoom($"Room_{Random.Range(0, 1000):0000}", ro);
+    }
+
+    public override void OnJoinRoomFailed(short returnCode, string message)
+    {
+        Debug.LogError($"방 입장 실패 ({returnCode}): {message}");
     }
 
     public override void OnCreatedRoom()
