@@ -6,9 +6,11 @@ using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+using Hashtable = ExitGames.Client.Photon.Hashtable;
+
 namespace TankAttack
 {
-    public class TankHealth : MonoBehaviour, IDamageable
+    public class TankHealth : MonoBehaviourPun, IDamageable
     {
         private TankData _tankData;
         private bool _isMine;
@@ -29,6 +31,31 @@ namespace TankAttack
             
             GetComponentsInChildren<MeshRenderer>(_renderers);
             _rb  = GetComponent<Rigidbody>();
+            
+            LoadHpProp();
+        }
+
+        private void SaveHpProp(float hp)
+        {
+            if(!_isMine) return;
+            
+            Hashtable hash = new Hashtable()
+            {
+                {"HP", hp}
+            };
+            PhotonNetwork.LocalPlayer.SetCustomProperties(hash);
+        }
+
+        private void LoadHpProp()
+        {
+            if (photonView.Owner.CustomProperties.TryGetValue("HP", out var hp))
+            {
+                _currHp = (float)hp;
+            }
+            else
+            {
+                _currHp = _tankData.maxHp;
+            }
         }
         
         [PunRPC]
@@ -41,6 +68,7 @@ namespace TankAttack
 
             if (_isMine)
             {
+                SaveHpProp(_currHp);
                 UIManager.Instance.SetLocalPlayerHp(_currHp, _tankData.maxHp);
             }
 
@@ -68,6 +96,7 @@ namespace TankAttack
 
             if (_isMine)
             {
+                SaveHpProp(_currHp);
                 // 불규칙적인 위치 계산
                 Vector2 circle = Random.insideUnitCircle * 100f;
                 Vector3 pos = new Vector3(circle.x, 5.0f, circle.y);
@@ -93,6 +122,11 @@ namespace TankAttack
             {
                 renderer.enabled = visible;
             }
+        }
+
+        private void OnDestroy()
+        {
+            SaveHpProp(_tankData.maxHp);
         }
     }
 }

@@ -4,6 +4,7 @@ using UnityEngine;
 using Photon.Pun;
 using Photon.Realtime;
 using TankAttack;
+using TMPro;
 using Random = UnityEngine.Random;
 
 public class PhotonManager : MonoBehaviourPunCallbacks
@@ -12,6 +13,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     [SerializeField] private byte _maxPlayers = 20;
     [SerializeField] private GameObject _roomPrefab;
     [SerializeField] private Transform _parentTr;
+    [SerializeField] private TextMeshProUGUI _playerListText;
     
     private const string TankPrefabName = "Tank";
     
@@ -33,6 +35,16 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         GameEvents.OnLoginRequest -= HandleLoginRequest;
         GameEvents.OnCreateRoomRequest -= HandheCreateRoomRequest;
         GameEvents.OnJoinRoomRequest -= HandleJoinRoomRequest;
+    }
+
+    private void DisplayPlayerList()
+    {
+        var players = PhotonNetwork.CurrentRoom.Players;
+        
+        foreach (var player in players)
+        {
+            _playerListText.text = $"{player.Value.NickName}\n";
+        }
     }
 
     private void HandleJoinRoomRequest(string roomName)
