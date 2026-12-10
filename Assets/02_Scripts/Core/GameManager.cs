@@ -115,7 +115,14 @@ namespace TankAttack
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-            SceneManager.LoadScene("01_Scenes/Lobby");
+            if (Application.CanStreamedLevelBeLoaded("01_Scenes/Lobby"))
+            {
+                SceneManager.LoadScene("01_Scenes/Lobby");
+            }
+            else
+            {
+                Debug.LogError("Lobby 씬이 Build Settings에 등록되어 있지 않습니다.");
+            }
         }
 
         private void DisplayPlayerList()
